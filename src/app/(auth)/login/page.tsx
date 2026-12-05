@@ -15,7 +15,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { MessageSquare, UsersRound } from "lucide-react";
+import { UsersRound } from "lucide-react";
+import { TownBasketLogo } from "@/components/brand/townbasket-logo";
 
 // `useSearchParams` opts the component out of static prerendering
 // unless it sits under a Suspense boundary. We split the form into
@@ -84,16 +85,16 @@ function LoginPageInner() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <Card className="w-full max-w-md border-border bg-card">
-        <CardHeader className="items-center text-center">
-          <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
-            {inviteToken ? (
+    <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-8">
+      <Card className="w-full max-w-md border-border bg-card shadow-lg">
+        <CardHeader className="justify-items-center gap-2 text-center">
+          {inviteToken ? (
+            <div className="mb-1 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
               <UsersRound className="h-6 w-6 text-primary" />
-            ) : (
-              <MessageSquare className="h-6 w-6 text-primary" />
-            )}
-          </div>
+            </div>
+          ) : (
+            <TownBasketLogo variant="auth" className="mb-1" />
+          )}
           <CardTitle className="text-xl text-foreground">
             {inviteToken ? t('titleAccept') : t('titleWelcome')}
           </CardTitle>
@@ -177,6 +178,9 @@ function LoginPageInner() {
           </p>
         </CardContent>
       </Card>
+      <p className="mt-6 text-center text-xs text-muted-foreground">
+        © {new Date().getFullYear()} MyTownBasket Pvt. Ltd. · Town Basket CRM
+      </p>
     </div>
   );
 }

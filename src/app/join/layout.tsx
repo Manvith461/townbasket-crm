@@ -27,6 +27,7 @@
 
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { TownBasketLogo } from '@/components/brand/townbasket-logo';
 
 export const metadata: Metadata = {
   referrer: 'no-referrer',
@@ -37,8 +38,12 @@ export const metadata: Metadata = {
 
 export default function JoinLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-8">
+      <TownBasketLogo variant="auth" className="mb-6" />
       {children}
+      <p className="mt-6 text-center text-xs text-muted-foreground">
+        © {new Date().getFullYear()} MyTownBasket Pvt. Ltd. · Town Basket CRM
+      </p>
     </div>
   );
 }

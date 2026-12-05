@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages, getTranslations } from 'next-intl/server';
-import { Inter } from "next/font/google";
+import { Poppins } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/hooks/use-theme";
@@ -15,30 +15,60 @@ import {
   THEME_IDS,
 } from "@/lib/themes";
 
-const inter = Inter({
+const poppins = Poppins({
   variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Metadata");
+  const description = t("description");
   return {
     ...metadata,
-    description: t("description"),
+    description,
+    openGraph: {
+      title: "Town Basket CRM",
+      description,
+      siteName: "Town Basket CRM",
+      type: "website",
+      images: [
+        {
+          url: "/townbasket-logo.png",
+          width: 1024,
+          height: 1024,
+          alt: "Town Basket CRM",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary",
+      title: "Town Basket CRM",
+      description,
+      images: ["/townbasket-logo.png"],
+    },
   };
 }
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+
 const metadata: Metadata = {
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title: {
-    default: "wacrm",
-    template: "%s — wacrm",
+    default: "Town Basket CRM",
+    template: "%s — Town Basket CRM",
   },
+  applicationName: "Town Basket CRM",
+  authors: [{ name: "MyTownBasket Pvt. Ltd." }],
+  creator: "MyTownBasket Pvt. Ltd.",
+  publisher: "MyTownBasket Pvt. Ltd.",
   robots: {
     index: false,
     follow: false,
   },
   icons: {
     icon: [{ url: "/icon" }],
+    apple: [{ url: "/townbasket-logo.png" }],
   },
   formatDetection: {
     email: false,
@@ -48,7 +78,10 @@ const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#020617",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#11161b" },
+  ],
   colorScheme: "dark light",
 };
 
@@ -97,7 +130,7 @@ export default async function RootLayout({
       lang={locale}
       data-theme={DEFAULT_THEME}
       data-mode={DEFAULT_MODE}
-      className={`${inter.variable} h-full antialiased`}
+      className={`${poppins.variable} h-full antialiased`}
       // The `theme-boot` script below rewrites `data-theme` and
       // `data-mode` on <html> from localStorage before React hydrates,
       // so for any non-default choice the client DOM intentionally

@@ -160,6 +160,20 @@ html[data-mode="light"] {
 /* ---- ACCENT: primary color ---- */
 
 :root,
+html[data-theme="townbasket"] {
+  --primary: oklch(0.54 0.155 146);
+  --primary-foreground: oklch(0.985 0 0);
+  --primary-hover: oklch(0.6 0.155 146);
+  --primary-soft: oklch(0.54 0.155 146 / 0.14);
+  --primary-soft-2: oklch(0.54 0.155 146 / 0.24);
+  --ring: oklch(0.54 0.155 146);
+  --chart-1: oklch(0.54 0.155 146);
+  --chart-2: oklch(0.7 0.19 46);
+  --sidebar-primary: oklch(0.54 0.155 146);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-ring: oklch(0.54 0.155 146);
+}
+
 html[data-theme="violet"] {
   --primary: oklch(0.526 0.247 293);
   --primary-foreground: oklch(0.985 0 0);

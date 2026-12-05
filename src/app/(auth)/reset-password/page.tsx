@@ -30,6 +30,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { CheckCircle, KeyRound, Loader2, MailX } from "lucide-react";
+import { TownBasketLogo } from "@/components/brand/townbasket-logo";
 
 type Status = "checking" | "ready" | "expired" | "done";
 
@@ -82,9 +83,10 @@ export default function ResetPasswordPage() {
 
   if (status === "checking") {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-4">
+        <TownBasketLogo variant="auth" showCompany />
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Loader2 className="h-4 w-4 animate-spin" />
+          <Loader2 className="h-4 w-4 animate-spin text-primary" />
           {t("checking")}
         </div>
       </div>
@@ -93,10 +95,10 @@ export default function ResetPasswordPage() {
 
   if (status === "expired") {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background px-4">
-        <Card className="w-full max-w-md border-border bg-card">
-          <CardHeader className="items-center text-center">
-            <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-8">
+        <Card className="w-full max-w-md border-border bg-card shadow-lg">
+          <CardHeader className="justify-items-center gap-2 text-center">
+            <div className="mb-1 flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10">
               <MailX className="h-6 w-6 text-amber-400" />
             </div>
             <CardTitle className="text-xl text-foreground">
@@ -122,16 +124,19 @@ export default function ResetPasswordPage() {
             </Link>
           </CardContent>
         </Card>
+        <p className="mt-6 text-center text-xs text-muted-foreground">
+          © {new Date().getFullYear()} MyTownBasket Pvt. Ltd. · Town Basket CRM
+        </p>
       </div>
     );
   }
 
   if (status === "done") {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background px-4">
-        <Card className="w-full max-w-md border-border bg-card">
-          <CardHeader className="items-center text-center">
-            <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-8">
+        <Card className="w-full max-w-md border-border bg-card shadow-lg">
+          <CardHeader className="justify-items-center gap-2 text-center">
+            <div className="mb-1 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
               <CheckCircle className="h-6 w-6 text-primary" />
             </div>
             <CardTitle className="text-xl text-foreground">
@@ -157,18 +162,22 @@ export default function ResetPasswordPage() {
             </Button>
           </CardContent>
         </Card>
+        <p className="mt-6 text-center text-xs text-muted-foreground">
+          © {new Date().getFullYear()} MyTownBasket Pvt. Ltd. · Town Basket CRM
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <Card className="w-full max-w-md border-border bg-card">
-        <CardHeader className="items-center text-center">
-          <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
-            <KeyRound className="h-6 w-6 text-primary" />
+    <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-8">
+      <Card className="w-full max-w-md border-border bg-card shadow-lg">
+        <CardHeader className="justify-items-center gap-2 text-center">
+          <TownBasketLogo variant="auth" className="mb-1" />
+          <div className="flex items-center gap-1.5 text-xl font-medium text-foreground">
+            <KeyRound className="h-5 w-5 text-primary" />
+            <CardTitle className="text-xl text-foreground">{t("title")}</CardTitle>
           </div>
-          <CardTitle className="text-xl text-foreground">{t("title")}</CardTitle>
           <CardDescription className="text-muted-foreground">
             {t("desc")}
           </CardDescription>
@@ -223,6 +232,9 @@ export default function ResetPasswordPage() {
           </form>
         </CardContent>
       </Card>
+      <p className="mt-6 text-center text-xs text-muted-foreground">
+        © {new Date().getFullYear()} MyTownBasket Pvt. Ltd. · Town Basket CRM
+      </p>
     </div>
   );
 }
